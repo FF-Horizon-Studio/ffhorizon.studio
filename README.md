@@ -6,7 +6,12 @@ resta libero per il sito vero dello studio: le pagine delle app non devono mai c
 perché sono registrate negli store.
 
 Pagine statiche in HTML e CSS: nessun cookie, nessuna statistica, nessun servizio esterno
-(il carattere Atkinson Hyperlegible Next è incluso in `assets/fonts`, licenza SIL OFL).
+(i caratteri Atkinson Hyperlegible Next e Montserrat sono inclusi in `assets/fonts`, licenza SIL OFL).
+
+Lo stile è lo stesso del sito principale [ffhorizon.studio](https://ffhorizon.studio) (repository
+privato `FF-Horizon-Studio/ffhorizon-sito`): nero, rame e argento del logo registrato, marchio FF in
+`assets/marchio.svg`. Il testo resta a 18 px perché le pagine siano facili da leggere. Se cambiano
+colori o caratteri del sito principale, aggiornare anche `assets/style.css` qui.
 
 ## Pagine
 

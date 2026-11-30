@@ -1,8 +1,25 @@
 /*
- * FF Horizon Studio – stile comune delle pagine.
- * Blu e bianco come l'app Il Mio Rione, carattere Atkinson Hyperlegible Next
- * (incluso nel sito: nessuna richiesta a servizi esterni).
+ * FF Horizon Studio – stile comune delle pagine delle app (app.ffhorizon.studio).
+ * Stesso stile del sito principale ffhorizon.studio: nero, rame e argento del logo registrato,
+ * titoli in Montserrat, testo in Atkinson Hyperlegible Next a 18 px (facile da leggere).
+ * Tutti i caratteri sono nel sito: nessuna richiesta a servizi esterni.
  */
+
+@font-face {
+  font-family: 'Montserrat';
+  src: url('fonts/montserrat-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Montserrat';
+  src: url('fonts/montserrat-latin-600-normal.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
 
 @font-face {
   font-family: 'Atkinson Hyperlegible Next';
@@ -21,31 +38,29 @@
 }
 
 :root {
-  --navy: #1f3b63;
-  --text: #16202e;
-  --text-secondary: #5b6676;
-  --background: #f5f7fa;
-  --surface: #ffffff;
-  --border: #cbd3dd;
-  --highlight: #e6eef8;
-  --link: #2f6db5;
-  --header: #1f3b63;
-  --on-header: #ffffff;
-  color-scheme: light dark;
-}
+  color-scheme: dark;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #e8edf3;
-    --text-secondary: #a3aebd;
-    --background: #0f1722;
-    --surface: #1a2433;
-    --border: #344257;
-    --highlight: #1c2e4a;
-    --link: #8fb3e8;
-    --header: #16233a;
-    --on-header: #e8edf3;
-  }
+  --bg: #0a0a0b;
+  --bg-footer: #070708;
+  --surface: #141417;
+  --line: #2a2a30;
+
+  --text: #ececef;
+  --text-strong: #ffffff;
+  --text-muted: #a8a8b0;
+
+  --copper: #c98a62;
+  --copper-light: #ebb894;
+  --copper-line: rgba(201, 138, 98, 0.35);
+  --copper-tint: rgba(201, 138, 98, 0.08);
+  --silver: #d6d6db;
+
+  --grad-copper: linear-gradient(115deg, #b8774f 0%, #dba27a 30%, #f3cfb0 50%, #d0926a 72%, #b8774f 100%);
+
+  --font-display: 'Montserrat', 'Segoe UI', system-ui, sans-serif;
+  --font-text: 'Atkinson Hyperlegible Next', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --radius: 6px;
 }
 
 *,
@@ -61,68 +76,91 @@ html {
 
 body {
   margin: 0;
-  font-family: 'Atkinson Hyperlegible Next', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  line-height: 1.6;
+  font-family: var(--font-text);
+  line-height: 1.65;
   color: var(--text);
-  background: var(--background);
+  background: var(--bg);
 }
 
+img {
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid var(--copper-light);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ---------- Intestazione: icona e nome dell'app, scelta della lingua ---------- */
+
 .site-header {
-  background: var(--header);
-  color: var(--on-header);
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
 }
 
 .site-header .inner {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem;
-  padding-top: 1rem;
-  padding-bottom: 1rem;
+  gap: 0.5rem 0.85rem;
+  padding-top: 0.9rem;
+  padding-bottom: 0.9rem;
 }
 
 .site-header a {
-  color: var(--on-header);
+  color: var(--text-strong);
   text-decoration: none;
-  font-weight: 700;
-  font-size: 1.1rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
 }
 
 .site-header img {
   width: 2.25rem;
   height: 2.25rem;
   flex: none;
+  object-fit: contain;
 }
 
-/* Scelta della lingua nell'intestazione: a destra, oppure sotto il nome su schermi stretti. */
-.site-header .inner {
-  flex-wrap: wrap;
+/* il marchio FF (pagina con l'elenco delle app) è più largo che alto */
+.site-header img.brand-mark {
+  width: 2.8rem;
 }
 
 .lang-switch {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 0.9rem;
+  gap: 0.25rem 1rem;
   margin-left: auto;
 }
 
 .site-header .lang-switch a {
-  font-size: 0.9rem;
-  font-weight: 400;
-  opacity: 0.85;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  padding: 0.2rem 0;
+  border-bottom: 1px solid transparent;
+}
+
+.site-header .lang-switch a:hover {
+  color: var(--text-strong);
 }
 
 .site-header .lang-switch a[aria-current='page'] {
-  font-weight: 700;
-  opacity: 1;
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
+  color: var(--text-strong);
+  border-bottom-color: var(--copper);
 }
 
 /* Nelle pagine tradotte dei testi legali: quale versione vale. */
 .translation-note {
   font-size: 0.9rem;
-  color: var(--text-secondary);
+  color: var(--text-muted);
 }
+
+/* ---------- Contenuto ---------- */
 
 .inner {
   max-width: 46rem;
@@ -132,25 +170,38 @@ body {
 }
 
 main.inner {
-  padding-top: 1.5rem;
-  padding-bottom: 3rem;
+  padding-top: 2rem;
+  padding-bottom: 3.5rem;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  color: var(--text-strong);
 }
 
 h1 {
-  font-size: 1.9rem;
-  line-height: 1.2;
-  margin: 0.5rem 0 0.5rem;
+  font-weight: 400;
+  font-size: 2rem;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin: 0.5rem 0 0.75rem;
 }
 
 h2 {
-  font-size: 1.35rem;
+  font-weight: 600;
+  font-size: 1.3rem;
   line-height: 1.3;
-  margin: 2.25rem 0 0.5rem;
+  margin: 2.5rem 0 0.5rem;
 }
 
 h3 {
-  font-size: 1.1rem;
-  margin: 1.5rem 0 0.25rem;
+  font-weight: 600;
+  font-size: 1.05rem;
+  line-height: 1.35;
+  color: var(--copper-light);
+  margin: 1.75rem 0 0.25rem;
 }
 
 p,
@@ -163,23 +214,40 @@ li + li {
   margin-top: 0.35rem;
 }
 
+ul li::marker {
+  color: var(--copper);
+}
+
+ol li::marker {
+  color: var(--copper-light);
+  font-weight: 700;
+}
+
 a {
-  color: var(--link);
-  text-underline-offset: 0.15em;
+  color: var(--copper-light);
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+
+a:hover {
+  color: var(--text-strong);
 }
 
 strong {
   font-weight: 700;
+  color: var(--text-strong);
 }
 
 .updated {
-  color: var(--text-secondary);
+  color: var(--text-muted);
   margin-top: 0;
 }
 
+/* riquadro in evidenza */
 .box {
-  background: var(--highlight);
-  border-radius: 12px;
+  background: var(--copper-tint);
+  border: 1px solid var(--copper-line);
+  border-radius: var(--radius);
   padding: 1rem 1.25rem;
   margin: 1.25rem 0;
 }
@@ -192,49 +260,99 @@ strong {
   margin-bottom: 0;
 }
 
+/* scheda (elenco delle app, domande) con filo di rame in alto */
 .card {
+  position: relative;
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 1rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.35rem;
   margin: 1rem 0;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  top: -1px;
+  height: 2px;
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: var(--grad-copper);
+}
+
+.card > :first-child {
+  margin-top: 0.25rem;
+}
+
+.card > :last-child {
+  margin-bottom: 0;
 }
 
 .button {
   display: inline-block;
-  background: var(--navy);
-  color: #ffffff;
-  font-weight: 700;
+  background: var(--grad-copper);
+  color: #0a0a0b;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.03em;
   text-decoration: none;
-  border-radius: 12px;
-  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius);
+  padding: 0.75rem 1.3rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  .button {
-    background: #8fb3e8;
-    color: #0f1722;
-  }
+.button:hover {
+  color: #0a0a0b;
+  box-shadow: 0 8px 28px -10px rgba(219, 162, 122, 0.55);
 }
+
+/* ---------- Piè di pagina ---------- */
 
 .site-footer {
-  border-top: 1px solid var(--border);
-  color: var(--text-secondary);
+  border-top: 1px solid var(--line);
+  background: var(--bg-footer);
+  color: var(--text-muted);
   font-size: 0.9rem;
 }
 
 .site-footer .inner {
-  padding-top: 1.25rem;
-  padding-bottom: 2rem;
+  padding-top: 1.5rem;
+  padding-bottom: 2.25rem;
+}
+
+/* marchio FF Horizon Studio in cima al piè di pagina */
+.site-footer .inner::before {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 32px;
+  margin-bottom: 1rem;
+  background: url('marchio.svg') no-repeat left center / contain;
 }
 
 .site-footer a {
-  color: var(--text-secondary);
+  color: var(--text-muted);
+}
+
+.site-footer a:hover {
+  color: var(--text-strong);
 }
 
 .site-footer nav {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem 1.25rem;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+@media (max-width: 30rem) {
+  .lang-switch {
+    margin-left: 0;
+    flex-basis: 100%;
+  }
 }
